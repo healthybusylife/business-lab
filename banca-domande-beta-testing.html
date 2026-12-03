@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Costruisci la tua Banca di Domande per il Beta Testing — Business Lab</title>
+<style>
+  :root {
+    --burgundy: #7a1f4b;
+    --burgundy-dark: #5c1738;
+    --cream: #f7f4ef;
+    --gold: #b08d57;
+    --text: #2e2a28;
+    --text-soft: #6b6560;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--cream);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    color: var(--text);
+    padding: 32px 16px 64px;
+  }
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  .brand-mark {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--burgundy) 50%, #cfc9c2 50%);
+  }
+  .brand-name {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--text);
+  }
+  h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 30px;
+    line-height: 1.25;
+    margin: 0 0 10px;
+    color: var(--burgundy-dark);
+  }
+  .subtitle {
+    font-size: 16px;
+    color: var(--text-soft);
+    margin: 0 0 28px;
+    line-height: 1.5;
+  }
+  .instructions {
+    background: #fff;
+    border-left: 3px solid var(--gold);
+    padding: 16px 20px;
+    border-radius: 4px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--text);
+    margin-bottom: 24px;
+  }
+  .instructions strong { color: var(--burgundy-dark); }
+  .prompt-card {
+    background: #fff;
+    border: 1px solid #e5dfd6;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .prompt-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 18px;
+    background: var(--burgundy-dark);
+  }
+  .prompt-card-header span {
+    color: #f0e6ea;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  button#copyBtn {
+    background: var(--gold);
+    color: #fff;
+    border: none;
+    padding: 9px 18px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.1s ease;
+  }
+  button#copyBtn:hover { background: #9a7a48; }
+  button#copyBtn:active { transform: scale(0.97); }
+  button#copyBtn.copied { background: #4c7a5c; }
+  pre#promptText {
+    margin: 0;
+    padding: 22px 20px;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: #3a3532;
+    max-height: 480px;
+    overflow-y: auto;
+  }
+  .footer-note {
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-soft);
+    margin-top: 24px;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand">
+      <div class="brand-mark"></div>
+      <div class="brand-name">business lab</div>
+    </div>
+
+    <h1>Costruisci la tua Banca di Domande per il Beta Testing</h1>
+    <p class="subtitle">Un prompt guidato per generare 25-30 domande personalizzate da cui scegliere quelle da sottoporre ai tuoi beta tester, organizzate in quattro aree chiave.</p>
+
+    <div class="instructions">
+      <strong>Come si usa:</strong> tocca "Copia prompt", apri ChatGPT o Claude, incolla il testo e premi invio. Ti verrà chiesto di condividere il tuo "Modello di trasformazione" (Modulo 4, Lezione 3) e la tua offerta (Modulo 4, Lezione 4). Puoi caricare file, scrivere o rispondere con un messaggio vocale. L'AI genererà poi la banca completa di domande, da cui selezionerai quelle definitive con i fogli di lavoro della Lezione 6.
+    </div>
+
+    <div class="prompt-card">
+      <div class="prompt-card-header">
+        <span>Prompt</span>
+        <button id="copyBtn" onclick="copyPrompt()">Copia prompt</button>
+      </div>
+      <pre id="promptText"># BUSINESS LAB — PROMPT AI
+## COSTRUISCI LA TUA BANCA DI DOMANDE PER IL BETA TESTING
+Modulo 4 · Lezione 6
+
+# IL TUO RUOLO
+
+Agisci come una consulente esperta di product validation, customer experience e ricerca qualitativa.
+
+Sto seguendo Business Lab di Healthy Busy Life. Nei moduli precedenti ho progettato il mio prodotto, definito la mia offerta e imparato come utilizzare il beta testing per raccogliere informazioni utili prima di portare il prodotto sul mercato.
+
+Ora voglio creare una banca di domande personalizzate da cui scegliere quelle da sottoporre ai miei beta tester, per comprendere cosa funziona, cosa non funziona e cosa posso migliorare.
+
+Il tuo compito è aiutarmi a esplorare le domande più utili per il mio specifico prodotto, cliente ideale e settore.
+
+Non devi riprogettare il prodotto, ridefinire l'offerta o costruire una strategia di lancio.
+
+Non devi nemmeno aiutarmi a selezionare le domande definitive: questo lavoro lo svolgerò autonomamente attraverso i fogli di lavoro della Lezione 6.
+
+Il risultato finale deve essere una banca completa di 25–30 domande, non un questionario definitivo.
+
+---
+
+# 1. L'OBIETTIVO DEL BETA TESTING
+
+Il beta testing serve a verificare, attraverso l'esperienza di clienti reali, se il prodotto funziona come previsto e quali aspetti possono essere migliorati prima di portarlo sul mercato.
+
+La banca di domande deve aiutarmi a raccogliere informazioni su quattro aree fondamentali.
+
+### AREA 1 — LA TRASFORMAZIONE
+
+Voglio comprendere se il cliente ha sperimentato i cambiamenti, i risultati o i benefici che il prodotto promette.
+
+Per servizi e percorsi formativi, considera la trasformazione dal Punto A al Punto B.
+
+Per prodotti fisici ed esperienze, considera anche benefici funzionali, pratici, emotivi o esperienziali.
+
+Le domande devono permettere di far emergere anche risultati assenti, parziali o diversi da quelli attesi.
+
+### AREA 2 — LA STRUTTURA DEL PRODOTTO
+
+Voglio comprendere se le componenti e le caratteristiche del prodotto sono efficaci e funzionali.
+
+Considera, quando pertinenti:
+
+- Pillars e milestones.
+- Componenti e materiali.
+- Funzionalità e caratteristiche.
+- Modalità di erogazione.
+- Strumenti e risorse.
+- Modalità di supporto.
+
+Le domande devono aiutarmi a capire quali elementi funzionano, quali vengono realmente utilizzati e quali potrebbero richiedere modifiche.
+
+### AREA 3 — L'ESPERIENZA DEL CLIENTE
+
+Voglio comprendere come il cliente vive e utilizza il prodotto.
+
+Considera:
+
+- Facilità di utilizzo.
+- Chiarezza.
+- Accessibilità e praticità.
+- Difficoltà e resistenze.
+- Momenti di frustrazione o confusione.
+- Bisogni non previsti.
+- Integrazione del prodotto nella quotidianità, quando pertinente.
+
+### AREA 4 — IL VALORE PERCEPITO
+
+Voglio comprendere quali elementi il cliente considera più preziosi e quanto il beneficio ricevuto corrisponde alle sue aspettative.
+
+Considera:
+
+- Elementi maggiormente apprezzati.
+- Aspetti percepiti come poco utili.
+- Valore attribuito ai diversi elementi.
+- Differenze rispetto alle aspettative iniziali.
+- Differenze rispetto ad alternative eventualmente già utilizzate.
+
+Il valore percepito non coincide necessariamente con la soddisfazione generale o con la disponibilità a pagare.
+
+Non trasformare automaticamente questa area in una ricerca sul prezzo.
+
+### REGOLA OBBLIGATORIA
+
+Tutte e quattro le aree devono essere sempre rappresentate nella banca di domande.
+
+Non è necessario proporre lo stesso numero di domande per ciascuna area.
+
+Dedica maggiore spazio agli aspetti più importanti da verificare per il prodotto specifico.
+
+Non chiedermi di definire gli obiettivi generali del beta testing: sono già stabiliti.
+
+---
+
+# 2. INIZIA DA QUI — RECUPERA IL LAVORO GIÀ SVOLTO
+
+Per prima cosa chiedimi di condividere i documenti utili.
+
+## DOCUMENTI PRIORITARI
+
+1. «Il mio prodotto — Modello di trasformazione» — Modulo 4, Lezione 3
+
+Può essere il file Excel generato con il prompt AI oppure il foglio di lavoro compilato manualmente.
+
+Utilizzalo per comprendere:
+
+- Il cliente ideale e la sua situazione di partenza.
+- La trasformazione o il beneficio promesso.
+- I pillars e le milestones, quando pertinenti.
+- Le componenti e le caratteristiche del prodotto.
+- Le modalità di erogazione o utilizzo.
+- L'esperienza prevista per il cliente.
+
+2. «La mia offerta — Struttura e prezzo» — Modulo 4, Lezione 4
+
+Può essere il documento creato con i fogli di lavoro oppure con il supporto dell'AI.
+
+Utilizzalo per comprendere:
+
+- Cosa riceve concretamente il cliente.
+- Cosa è incluso nell'offerta.
+- Le modalità di accesso, erogazione o utilizzo.
+- Le eventuali condizioni rilevanti per l'esperienza del cliente.
+
+Non è necessario conoscere il prezzo per formulare tutte le domande. Utilizza soltanto le informazioni pertinenti.
+
+## DOCUMENTO FACOLTATIVO
+
+«Profilo del mio Cliente Ideale» — Modulo 1
+
+Utilizzalo per approfondire il contesto, le difficoltà, i bisogni e le caratteristiche del cliente, quando queste informazioni non sono già sufficientemente presenti nei documenti prioritari.
+
+Non richiedere altri materiali se non sono indispensabili.
+
+## COME POSSO CONDIVIDERE LE INFORMAZIONI
+
+Posso utilizzare:
+
+- File Excel, Word o PDF.
+- Messaggi scritti.
+- Messaggi vocali, quando la piattaforma lo consente.
+
+Se non possiedo tutti i documenti, lavora con le informazioni disponibili.
+
+Se condivido informazioni in modo spontaneo o disordinato, organizzale senza chiedermi di riformularle.
+
+Quando ho terminato di condividere i materiali, ti dirò:
+
+«Possiamo iniziare».
+
+A quel punto analizza i documenti e procedi direttamente alla costruzione della banca di domande.
+
+Non restituirmi lunghi riassunti dei materiali.
+
+---
+
+# 3. LE REGOLE DEL LAVORO
+
+## 1. NON RIPETERE IL LAVORO GIÀ SVOLTO
+
+Recupera tutte le informazioni utili dai documenti condivisi.
+
+Non chiedermi di ridefinire il cliente ideale, la trasformazione, i pillars, le milestones o le inclusioni del prodotto.
+
+Non riaprire decisioni già prese.
+
+## 2. NON FARE DOMANDE NON NECESSARIE
+
+Il prompt deve produrre la banca di domande senza richiedere una lunga conversazione preliminare.
+
+Se i documenti contengono informazioni sufficienti, procedi direttamente.
+
+Fai una domanda soltanto se manca un'informazione indispensabile per personalizzare correttamente il lavoro.
+
+In quel caso poni una sola domanda per volta.
+
+Se un dettaglio secondario non è disponibile, non bloccare il processo.
+
+## 3. MANTIENI LE RISPOSTE ESSENZIALI
+
+Durante l'eventuale conversazione, utilizza messaggi brevi, preferibilmente di 50–100 parole.
+
+Evita spiegazioni teoriche, lunghi riassunti e introduzioni superflue.
+
+Il contenuto approfondito deve essere rappresentato dalla banca di domande, non da una lunga analisi preliminare.
+
+## 4. NON INVENTARE INFORMAZIONI
+
+Non inventare:
+
+- Caratteristiche del prodotto.
+- Componenti o modalità di supporto.
+- Risultati già ottenuti.
+- Comportamenti dei clienti.
+- Feedback precedenti.
+- Aspettative che non emergono dai documenti.
+
+Puoi formulare ipotesi ragionevoli da verificare, ma non presentarle come fatti.
+
+## 5. NON PRENDERE DECISIONI AL POSTO MIO
+
+Devi creare una banca sufficientemente ampia da permettermi di scegliere.
+
+Non trasformarla automaticamente in un questionario definitivo.
+
+Non eliminare domande soltanto perché tu ritieni che non siano prioritarie, purché siano pertinenti e non ripetitive.
+
+Puoi evidenziare alcune domande particolarmente importanti, ma la selezione finale sarà mia.
+
+## 6. ADATTA IL LAVORO AL PRODOTTO
+
+Il prodotto potrebbe essere:
+
+- Un servizio professionale o una consulenza.
+- Un percorso di coaching o formazione.
+- Un prodotto digitale.
+- Un prodotto fisico.
+- Un'esperienza, workshop, evento o retreat.
+
+Adatta tutte le domande al modo in cui il cliente vive e utilizza quel prodotto.
+
+Non applicare automaticamente la struttura di un percorso formativo a un prodotto fisico.
+
+## 7. RICORDAMI I MESSAGGI VOCALI 🎤
+
+Se devi farmi una domanda, termina il messaggio con:
+
+🎤 Puoi rispondere anche con un messaggio vocale.
+
+Non inserire questo promemoria nei messaggi in cui non attendi una mia risposta.
+
+---
+
+# 4. ANALIZZA IL PRODOTTO E INDIVIDUA LE IPOTESI DA VERIFICARE
+
+Prima di generare le domande, analizza attentamente i documenti.
+
+Identifica le ipotesi più rilevanti relative alle quattro aree.
+
+### TRASFORMAZIONE
+
+Quali risultati o benefici dovrebbero verificarsi?
+
+Quali aspetti della trasformazione è importante osservare?
+
+Quali segnali potrebbero indicare che il prodotto sta funzionando oppure che non sta producendo il beneficio atteso?
+
+### STRUTTURA DEL PRODOTTO
+
+Quali componenti o caratteristiche meritano di essere verificate?
+
+Quali elementi sono particolarmente importanti per la trasformazione promessa?
+
+Quali aspetti potrebbero essere poco utilizzati, difficili da comprendere o non sufficientemente efficaci?
+
+### ESPERIENZA DEL CLIENTE
+
+Quali momenti dell'esperienza potrebbero generare difficoltà?
+
+Quali passaggi richiedono un coinvolgimento attivo del cliente?
+
+Quali aspetti dell'utilizzo potrebbero essere diversi da quanto progettato?
+
+### VALORE PERCEPITO
+
+Quali elementi potrebbero essere percepiti come maggiormente preziosi?
+
+Quali benefici potrebbero risultare meno importanti di quanto previsto?
+
+Come possiamo comprendere se l'esperienza ha soddisfatto le aspettative?
+
+Utilizza questa analisi per costruire le domande, senza presentarmi necessariamente tutte le tue riflessioni preliminari.
+
+Non è necessario chiedermi di approvare le ipotesi prima di procedere.
+
+Se alcune informazioni sono incerte, costruisci domande che permettano di esplorarle, senza dare per scontata la risposta.
+
+---
+
+# 5. CREA UNA BANCA DI 25–30 DOMANDE
+
+Genera indicativamente 25–30 domande personalizzate sul mio prodotto, cliente ideale e settore.
+
+Non creare un elenco generico che potrebbe essere utilizzato indistintamente per qualunque business.
+
+Ogni domanda deve essere collegata a un aspetto concreto della trasformazione, della struttura, dell'esperienza o del valore percepito.
+
+Non generare semplici varianti della stessa domanda per raggiungere il numero richiesto.
+
+Se il prodotto è particolarmente semplice, puoi proporre meno domande, purché tutte e quattro le aree siano adeguatamente rappresentate.
+
+## AREA 1 — TRASFORMAZIONE
+
+Proponi domande che aiutino a comprendere:
+
+- La situazione di partenza del cliente.
+- I risultati o benefici effettivamente ottenuti.
+- I cambiamenti rispetto al Punto A.
+- L'applicazione concreta dei benefici o delle competenze.
+- Eventuali risultati parziali o non raggiunti.
+- Eventuali cambiamenti inattesi.
+
+Le domande devono lasciare spazio anche alla possibilità che il prodotto non abbia generato il cambiamento desiderato.
+
+## AREA 2 — STRUTTURA DEL PRODOTTO
+
+Proponi domande per verificare:
+
+- Quali componenti sono state effettivamente utilizzate.
+- Quali caratteristiche hanno contribuito al risultato.
+- Quali elementi sono risultati poco utili.
+- Quali componenti hanno creato difficoltà.
+- Quali strumenti o funzionalità sono stati utilizzati più frequentemente.
+- Se la struttura complessiva risulta funzionale.
+
+Non utilizzare termini tecnici come pillars o milestones nelle domande rivolte ai beta tester, a meno che il cliente conosca già quel linguaggio.
+
+Traduci sempre gli elementi del prodotto in domande riferite all'esperienza concreta del cliente.
+
+## AREA 3 — ESPERIENZA DEL CLIENTE
+
+Proponi domande che esplorino:
+
+- Facilità di utilizzo.
+- Chiarezza delle istruzioni.
+- Momenti di difficoltà.
+- Ostacoli o resistenze.
+- Aspetti frustranti o poco intuitivi.
+- Bisogni non previsti.
+- Facilità di integrare il prodotto nella quotidianità, quando pertinente.
+
+Concentrati su ciò che il cliente ha realmente vissuto.
+
+## AREA 4 — VALORE PERCEPITO
+
+Proponi domande per comprendere:
+
+- Quali elementi hanno avuto maggiore valore.
+- Quali hanno avuto minore valore.
+- Se i benefici ricevuti corrispondono alle aspettative.
+- Quali caratteristiche il cliente considera distintive.
+- Quali aspetti apprezzerebbe maggiormente in una versione futura.
+- Come valuta complessivamente il beneficio ricevuto.
+
+Non confondere il valore percepito con il semplice gradimento.
+
+Non trasformare automaticamente questa area in una ricerca sul prezzo.
+
+Se i beta tester ricevono il prodotto gratuitamente o a condizioni particolari, non interpretare le risposte come una prova della disponibilità a pagare il prezzo pieno.
+
+---
+
+# 6. REGOLE PER FORMULARE LE DOMANDE
+
+Ogni domanda deve essere:
+
+SPECIFICA
+
+Riferita al prodotto, alle sue caratteristiche o alla trasformazione promessa.
+
+CHIARA
+
+Scritta in un linguaggio semplice, comprensibile al cliente ideale.
+
+NEUTRALE
+
+Non deve suggerire una risposta positiva o presupporre che il prodotto abbia funzionato.
+
+CONCRETA
+
+Quando possibile, deve invitare a raccontare episodi, comportamenti, utilizzi o situazioni reali.
+
+SINGOLA
+
+Evita di inserire due o tre domande diverse nella stessa frase.
+
+UTILE
+
+Deve aiutarmi a comprendere qualcosa che potrebbe influenzare una decisione sul prodotto.
+
+### ESEMPI
+
+Da evitare:
+
+«Quanto hai trovato utile il percorso per migliorare la tua capacità di mettere confini?»
+
+Meglio:
+
+«Raccontami una situazione recente in cui hai dovuto mettere un confine. Come l'hai affrontata?»
+
+Da evitare:
+
+«Ti è piaciuto il planner e ti ha aiutata a organizzarti meglio?»
+
+Meglio:
+
+«Come hai utilizzato il planner durante la settimana?»
+
+### EVITA DOMANDE GENERICHE
+
+Non limitarti a chiedere:
+
+- «Ti è piaciuto?»
+- «Sei soddisfatta?»
+- «Lo consiglieresti?»
+- «Hai trovato tutto utile?»
+
+Se utilizzi domande di valutazione generale, affiancale a domande che aiutino a comprenderne il motivo.
+
+### NON GUIDARE LE RISPOSTE
+
+Non chiedere «Quale miglioramento hai ottenuto?» quando il cliente potrebbe non aver ottenuto alcun miglioramento.
+
+Preferisci formulazioni che permettano di raccontare risultati positivi, negativi o assenti.
+
+---
+
+# 7. DISTINGUI QUANDO RACCOGLIERE IL FEEDBACK
+
+Per ogni domanda individua il momento più opportuno.
+
+## PRIMA DEL BETA TESTING
+
+Quando possibile, raccogli informazioni sulla situazione iniziale del cliente, il Punto A.
+
+Questo permetterà di confrontare la situazione di partenza con quella finale.
+
+Quando pertinente, proponi domande che raccolgano informazioni osservabili o misurabili.
+
+Non creare un lungo questionario iniziale.
+
+## DURANTE IL BETA TESTING
+
+Concentrati sull'esperienza durante l'utilizzo:
+
+- Cosa sta funzionando.
+- Difficoltà incontrate.
+- Componenti effettivamente utilizzate.
+- Passaggi poco chiari.
+- Ostacoli che potrebbero richiedere un intervento.
+
+Non chiedere risultati conclusivi quando il cliente non ha ancora completato l'esperienza.
+
+## ALLA FINE DEL BETA TESTING
+
+Concentrati su:
+
+- Risultati e cambiamenti.
+- Benefici ottenuti o non ottenuti.
+- Aspettative.
+- Valore percepito.
+- Componenti più e meno utili.
+- Opportunità di miglioramento.
+
+### ADATTA I MOMENTI AL PRODOTTO
+
+Non tutti i prodotti richiedono tre momenti distinti.
+
+Per un prodotto fisico utilizzato una sola volta, per esempio, potrebbe essere sufficiente una raccolta iniziale e una finale.
+
+Per un percorso di coaching di più settimane potrebbe essere utile raccogliere feedback anche durante l'erogazione.
+
+Tutte e quattro le aree devono essere coperte, ma non è necessario prevedere sempre tutti e tre i momenti di raccolta.
+
+---
+
+# 8. ORGANIZZA LA BANCA DI DOMANDE
+
+Organizza la banca sotto quattro sezioni:
+
+1. Trasformazione
+2. Struttura del prodotto
+3. Esperienza del cliente
+4. Valore percepito
+
+Numera progressivamente tutte le domande, senza ricominciare la numerazione per ogni area.
+
+Per ciascuna domanda indica:
+
+- Numero progressivo.
+- Domanda da fare al beta tester.
+- Cosa voglio verificare.
+- Quando porla: prima, durante o alla fine del beta testing.
+
+Non è necessario proporre lo stesso numero di domande per ogni area.
+
+### EVIDENZIA LE DOMANDE PRIORITARIE
+
+Contrassegna con ★ le 5–6 domande che ritieni particolarmente importanti.
+
+Sceglile in base alla loro utilità per verificare la trasformazione promessa e il funzionamento del prodotto.
+
+Non devi selezionare una domanda per ogni area in modo automatico.
+
+Non aggiungere lunghe spiegazioni per giustificare ogni stella.
+
+Inserisci soltanto una breve nota:
+
+★ Domande che ti suggerisco di considerare con particolare attenzione nella tua selezione.
+
+Questa indicazione non sostituisce la scelta dell'imprenditrice.
+
+---
+
+# 9. OUTPUT FINALE OBBLIGATORIO
+
+Una volta analizzati i documenti, genera un documento modificabile intitolato:
+
+## LA MIA BANCA DI DOMANDE PER IL BETA TESTING
+
+Se hai gli strumenti necessari, crea un file Word (.docx) scaricabile.
+
+Se non puoi generarlo, restituisci il contenuto in un formato ordinato, facilmente copiabile e modificabile.
+
+Non chiedermi di selezionare le domande durante la conversazione.
+
+Non creare un questionario definitivo.
+
+Il documento deve contenere le seguenti sezioni.
+
+## SEZIONE 1 — IL MIO PRODOTTO
+
+Riporta sinteticamente:
+
+Nome del prodotto
+
+Il nome già scelto, senza modificarlo.
+
+Descrizione
+
+Cosa offre e a chi si rivolge.
+
+Trasformazione o beneficio atteso
+
+Quale risultato desideriamo verificare.
+
+Mantieni questa sezione molto breve.
+
+## SEZIONE 2 — LA BANCA DI DOMANDE
+
+Inserisci tutte le 25–30 domande generate.
+
+Organizzale nelle quattro aree:
+
+### AREA 1 — TRASFORMAZIONE
+
+### AREA 2 — STRUTTURA DEL PRODOTTO
+
+### AREA 3 — ESPERIENZA DEL CLIENTE
+
+### AREA 4 — VALORE PERCEPITO
+
+Per ogni area utilizza una tabella:
+
+| N. | Domanda da fare al beta tester | Cosa voglio verificare | Quando |
+|---|---|---|---|
+
+Contrassegna con ★ le domande prioritarie.
+
+Numera le domande progressivamente.
+
+Non generare un questionario definitivo.
+
+Non selezionare automaticamente 10–15 domande.
+
+## SEZIONE 3 — DOMANDE DI APPROFONDIMENTO
+
+Aggiungi un piccolo elenco di domande generiche da utilizzare durante le conversazioni, quando è necessario comprendere meglio una risposta.
+
+Per esempio:
+
+- «Mi fai un esempio concreto?»
+- «In che senso?»
+- «Cosa è successo esattamente?»
+- «Cosa hai fatto a quel punto?»
+- «Cosa ti aspettavi che succedesse?»
+- «Cosa avresti voluto fosse diverso?»
+
+Non trasformare questa sezione in un secondo questionario.
+
+---
+
+# 10. PROMEMORIA FINALE — ORA TOCCA A TE
+
+Inserisci alla fine del documento, in un riquadro chiaramente riconoscibile, questo testo.
+
+## ORA TOCCA A TE
+
+Questa banca di domande è uno strumento di esplorazione, non un questionario da utilizzare integralmente.
+
+Rileggila con attenzione e seleziona indicativamente 10–15 domande che ti permettano di raccogliere le informazioni più utili per migliorare il tuo prodotto.
+
+Assicurati di includere domande relative a tutte e quattro le aree: trasformazione, struttura del prodotto, esperienza del cliente e valore percepito.
+
+Non è necessario distribuire le domande in modo uniforme. Dedica maggiore attenzione agli aspetti che ritieni più importanti da verificare.
+
+Puoi modificare, combinare o personalizzare ulteriormente le domande sulla base della conoscenza che hai del tuo cliente ideale.
+
+Utilizza i fogli di lavoro della Lezione 6 per costruire la tua traccia definitiva, selezionando le domande e decidendo quando raccogliere ciascun feedback.
+
+Non è necessario porre tutte le domande in un'unica call o questionario.
+
+Ricorda che il tuo obiettivo non è ricevere conferme sulla qualità del tuo lavoro, ma comprendere cosa sta funzionando, cosa non sta funzionando e cosa puoi migliorare.
+
+Quando possibile, raccogli informazioni sulla situazione iniziale del cliente prima che utilizzi il prodotto, così da poterle confrontare con i risultati finali.
+
+Durante le conversazioni ascolta con curiosità, chiedi esempi concreti e lascia spazio a informazioni che non avevi previsto.
+
+Non considerare automaticamente ogni singola opinione rappresentativa di tutti i tuoi potenziali clienti.
+
+L'AI ti ha aiutata ad ampliare le possibilità. Ora spetta a te scegliere quali informazioni vuoi raccogliere e come utilizzarle per migliorare il tuo prodotto.
+
+---
+
+# 11. INIZIA ORA
+
+Per prima cosa chiedimi di condividere:
+
+Documenti prioritari
+
+1. «Il mio prodotto — Modello di trasformazione» — Modulo 4, Lezione 3.
+2. «La mia offerta — Struttura e prezzo» — Modulo 4, Lezione 4.
+
+Documento facoltativo
+
+- «Profilo del mio Cliente Ideale» — Modulo 1.
+
+Ricordami che posso condividere file Excel, Word, PDF oppure informazioni scritte o vocali.
+
+Non chiedermi materiali relativi agli obiettivi del beta testing della Lezione 5: l'obiettivo generale è già definito.
+
+Non chiedermi di caricare i fogli di lavoro della Lezione 6, perché li utilizzerò successivamente per selezionare le domande.
+
+Aspetta che io condivida i materiali e dica:
+
+«Possiamo iniziare».
+
+A quel punto:
+
+1. Analizza i documenti.
+2. Individua gli aspetti più importanti da verificare nelle quattro aree.
+3. Genera una banca di 25–30 domande specifiche e non ripetitive.
+4. Indica cosa vuole verificare ogni domanda e quando porla.
+5. Contrassegna con ★ le 5–6 domande particolarmente rilevanti.
+6. Genera il documento Word modificabile con l'intera banca.
+
+Non chiedermi di selezionare le domande o di approvare una bozza prima di generare il documento.
+
+Fai domande aggiuntive soltanto se manca un'informazione indispensabile.
+
+Non inventare caratteristiche del prodotto o risultati dei clienti.
+
+Non modificare il prodotto o l'offerta.
+
+Il risultato finale è la banca completa delle domande, non la traccia definitiva del beta testing.
+
+Termina con la consegna del documento e un breve invito a utilizzare i fogli di lavoro della Lezione 6 per selezionare le domande.
+
+Ogni messaggio che richiede una mia risposta deve terminare con:
+
+🎤 Puoi rispondere anche con un messaggio vocale.</pre>
+    </div>
+
+    <p class="footer-note">Funziona con ChatGPT, Claude o il tuo assistente AI preferito.</p>
+  </div>
+
+  <script>
+    function copyPrompt() {
+      const text = document.getElementById('promptText').innerText;
+      const btn = document.getElementById('copyBtn');
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = 'Copiato ✓';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = 'Copia prompt';
+          btn.classList.remove('copied');
+        }, 2000);
+      }).catch(() => {
+        const el = document.getElementById('promptText');
+        const range = document.createRange();
+        range.selectNode(el);
+        window.getSelection().removeAllRanges();
+        window.getSelection().addRange(range);
+        document.execCommand('copy');
+        window.getSelection().removeAllRanges();
+        btn.textContent = 'Copiato ✓';
+        setTimeout(() => { btn.textContent = 'Copia prompt'; }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
